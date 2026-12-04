@@ -1,8 +1,9 @@
+
 {
   "id": "./",
   "name": "40 Days Self-Control Challenge",
   "short_name": "40 Days",
-  "description": "Daily self-control challenge, attendance and progress tracker.",
+  "description": "Your personal 40-day self-control challenge and daily attendance tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,13 +12,13 @@
   "theme_color": "#08111f",
   "icons": [
     {
-      "src": ".icons/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
