@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="40-day self-control and habit-building challenge tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>40 Days — Self Control Challenge</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#eef5ff;--muted:#9db0c9;--green:#42d392;--blue:#78aaff;--line:#263a54}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,#17385a 0,transparent 34%),radial-gradient(circle at 100% 10%,#17443c 0,transparent 28%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 14px 50px}
+.wrap{max-width:900px;margin:auto}
+.hero,.card{background:linear-gradient(145deg,rgba(20,36,58,.96),rgba(12,25,42,.96));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px #0004}
+.hero{padding:30px;position:relative;overflow:hidden}
+.tag{display:inline-block;color:#082017;background:var(--green);font-size:12px;font-weight:900;letter-spacing:1.4px;padding:6px 11px;border-radius:30px}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.04;margin:17px 0 10px;letter-spacing:-1.8px}
+h1 span{color:var(--green)}
+.sub{color:var(--muted);max-width:650px;margin:0}
+.quote{margin-top:22px;padding:15px 17px;border-left:3px solid var(--green);background:#ffffff09;border-radius:0 12px 12px 0;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:#07132180;border:1px solid var(--line);padding:13px;border-radius:15px}
+.stat strong{display:block;font-size:25px;color:var(--green);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted)}
+.progress{height:10px;background:#071321;border-radius:20px;overflow:hidden;margin-top:14px;border:1px solid var(--line)}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#39bd83,#8be8b8);transition:width .25s}
+.card{padding:22px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:22px}
+.muted{color:var(--muted);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:16px}
+.day{border:1px solid var(--line);background:#0b1929;color:var(--text);border-radius:12px;padding:10px 4px;cursor:pointer;font-weight:750}
+.day.active{border-color:var(--green);background:#164334;color:#baffd9}
+.day.done{box-shadow:inset 0 0 0 1px #42d392}
+.day small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+.tasks{display:grid;gap:10px;margin-top:17px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#091827;border:1px solid var(--line);border-radius:13px}
+.task input{accent-color:var(--green);width:19px;height:19px;margin-top:2px;flex:none}
+.task label{cursor:pointer}
+.task.done label{text-decoration:line-through;color:#8196ae}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:inherit}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--green);color:#062116}
+.btn.secondary{background:#20334b;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.tip{background:linear-gradient(110deg,#12372f,#102b40);border:1px solid #28634e;padding:17px;border-radius:16px;margin-top:16px}
+.tip strong{color:#8df0bd}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 5px}
+@media(max-width:560px){.hero{padding:22px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:21px}.days{grid-template-columns:repeat(5,1fr)}.card{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="tag">PERSONAL GROWTH • 40 DAY JOURNEY</span>
+  <h1>40 DAYS OF<br><span>SELF CONTROL</span></h1>
+  <p class="sub">Apne actions par control, apni routine behtar, aur apne goals ki taraf roz ek chhota qadam. Yeh challenge perfection nahi — consistency sikhata hai.</p>
+  <div class="quote">“Urge ek feeling hai, hukam nahi. Faisla tumhara hota hai.”</div>
+  <div class="stats">
+    <div class="stat"><strong id="completed">0/40</strong><small>Days completed</small></div>
+    <div class="stat"><strong id="percent">0%</strong><small>Overall progress</small></div>
+    <div class="stat"><strong id="streak">0</strong><small>Completed days</small></div>
+  </div>
+  <div class="progress"><div class="fill" id="fill"></div></div>
+</header>
+
+<section class="card">
+  <h2>📅 Your 40-day attendance</h2>
+  <p class="muted">Kisi bhi din par tap karo. Har din ke tasks alag save honge.</p>
+  <div class="days" id="days"></div>
+</section>
+
+<section class="card">
+  <h2 id="dayTitle">Day 1 — Aaj ka mission</h2>
+  <p class="muted">Har task complete hone par checkbox tick karo.</p>
+  <div class="tasks" id="tasks"></div>
+  <div class="actions">
+    <button class="btn secondary" id="prev">← Previous day</button>
+    <button class="btn" id="next">Next day →</button>
+  </div>
+  <div class="tip">
+    <strong id="motivationTitle">Aaj ki motivation</strong>
+    <div id="motivation" style="margin-top:5px">Chhoti jeet bhi jeet hoti hai. Aaj sirf aaj par focus karo.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🧠 Jab urge aaye, yeh 4 steps yaad rakho</h2>
+  <ol>
+    <li><b>Pause:</b> Foran action lene ke bajaye kuch dair ruk jao.</li>
+    <li><b>Change place:</b> Bed ya private jagah se uth kar doosri jagah chale jao.</li>
+    <li><b>Delay:</b> 10–15 minute walk, pani, ya kisi kaam mein lagao.</li>
+    <li><b>Choose:</b> Apne long-term goal ko yaad karke agla behtar qadam chuno.</li>
+  </ol>
+  <p class="muted">Sexual thoughts aana normal hai. Thought ka aana relapse nahi hota. Agar kisi din slip ho jaye to khud ko blame na karo; trigger samjho aur dobara routine continue karo.</p>
+</section>
+<p class="footer">Your progress is saved in this browser on this device. Keep showing up. 💚</p>
+</div>
+<script>
+const taskList=[
+"Pornographic content aur jaan-boojh kar triggers se door rehna",
+"Urge aaye to 10–15 minute pause/delay karna",
+"Mobile ko sone se pehle bed se door rakhna",
+"20–30 minute walk ya physical activity",
+"Sexual thought ko bina judge kiye guzarne dena",
+"Free time ko kisi useful activity mein lagana",
+"Aaj ki progress aur trigger ka short note banana"
+];
+const quotes=[
+"Shuruat perfect honi zaroori nahi; bas shuru karna zaroori hai.",
+"Har dafa pause lena tumhari self-control ko practice karwata hai.",
+"Apne environment ko behtar banao; sirf willpower par depend mat karo.",
+"Ek mushkil lamha tumhari poori progress define nahi karta.",
+"Consistency ka matlab hai dobara routine par lautna.",
+"Apni energy ko kisi aise kaam mein lagao jis par tum fakhar karo.",
+"Thoughts aate hain aur chale jate hain. Tum apna action choose kar sakte ho."
+];
+let current=1;
+let data={};
+try{data=JSON.parse(localStorage.getItem("selfControl40")||"{}")}catch(e){data={}}
+function save(){localStorage.setItem("selfControl40",JSON.stringify(data));render()}
+function completedDays(){return Array.from({length:40},(_,i)=>i+1).filter(d=>(data[d]||[]).length===7).length}
+function render(){
+ document.getElementById("completed").textContent=completedDays()+"/40";
+ document.getElementById("percent").textContent=Math.round(completedDays()/40*100)+"%";
+ document.getElementById("streak").textContent=completedDays();
+ document.getElementById("fill").style.width=(completedDays()/40*100)+"%";
+ const days=document.getElementById("days");days.innerHTML="";
+ for(let d=1;d<=40;d++){let b=document.createElement("button");b.className="day"+(d===current?" active":"")+((data[d]||[]).length===7?" done":"");b.innerHTML=d+"<small>"+((data[d]||[]).length)+"/7</small>";b.onclick=()=>{current=d;render()};days.appendChild(b)}
+ document.getElementById("dayTitle").textContent="Day "+current+" — Aaj ka mission";
+ const box=document.getElementById("tasks");box.innerHTML="";
+ taskList.forEach((t,i)=>{let row=document.createElement("div");row.className="task"+((data[current]||[]).includes(i)?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=(data[current]||[]).includes(i);cb.id="task"+i;cb.onchange=()=>{let a=data[current]||[];data[current]=cb.checked?[...a,i]:a.filter(x=>x!==i);save()};let label=document.createElement("label");label.htmlFor=cb.id;label.textContent=t;row.append(cb,label);box.appendChild(row)});
+ document.getElementById("motivation").textContent=quotes[(current-1)%quotes.length];
+ document.getElementById("motivationTitle").textContent="Day "+current+" ki motivation";
+ document.getElementById("prev").disabled=current===1;document.getElementById("next").disabled=current===40;
+}
+document.getElementById("prev").onclick=()=>{current--;render()};
+document.getElementById("next").onclick=()=>{current++;render()};
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
